@@ -17,9 +17,17 @@ LINE = (
 
 
 def main() -> None:
-    # Gate: UTF-8, one line, 1-200 characters, not only whitespace.
+    # Gate: UTF-8, exactly one line, 1-200 characters, not only
+    # whitespace, no padding, and it must ask for five more minutes.
     # Verified locally: writes exactly the 100-character line.
-    assert LINE.strip() and 1 <= len(LINE) <= 200 and "\n" not in LINE
+    assert LINE == LINE.strip(), "no leading/trailing whitespace"
+    assert 1 <= len(LINE) <= 200, "entry must be 1-200 characters"
+    assert "\n" not in LINE and "\r" not in LINE, "single line only"
+    assert LINE.lower().startswith("five more minutes"), (
+        "must ask for five more minutes"
+    )
+    assert "five more minutes" in LINE.lower()
+    assert LINE.endswith("."), "complete sentence"
     os.makedirs("/output", exist_ok=True)
     with open("/output/entry.txt", "w", encoding="utf-8") as f:
         f.write(LINE)
